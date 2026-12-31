@@ -2,6 +2,10 @@
 
 Publiczny podgląd: https://deepkuba.github.io/zakrzowek-dno/
 
+**Nowa wersja 2, z drogą zjazdową i tarasami interpretowanymi ze zdjęć:**
+https://deepkuba.github.io/zakrzowek-dno/v2/ — [opis, źródła i metoda](v2/README.md).
+Poniższy opis dotyczy pierwszej wersji, pozostawionej do porównania.
+
 Obrotowa wizualizacja przybliżonego modelu dna Zakrzówka, z widokiem z góry,
 regulacją wysokości reliefu oraz eksportami GLB, OBJ i STL (200 mm).
 

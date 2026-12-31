@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b32">
+  <meta name="description" content="Zajrzyj pod powierzchnię Zakrzówka. Interaktywny model dna z dawną drogą zjazdową, zakrętem i tarasami kamieniołomu. Wersja 2, wsparta fotografiami archiwalnymi.">
+  <meta property="og:title" content="Zakrzówek — pod powierzchnią / model dna v2">
+  <meta property="og:description" content="Dawna droga, skalne półki i dwie niecki. Obracaj model i obniżaj poziom wody.">
+  <meta property="og:image" content="https://deepkuba.github.io/zakrzowek-dno/v2/assets/preview.png">
+  <meta property="og:type" content="website">
+  <title>Zakrzówek — pod powierzchnią · v2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102b32'/%3E%3Cpath d='M18 18h28L19 46h28' fill='none' stroke='%23f4bc72' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+  <script type="module" src="assets/viewer.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Zakrzówek, strona główna"><span class="brand-symbol" aria-hidden="true">Z</span> ZAKRZÓWEK <span class="edition">MODEL DNA / 02</span></a>
+    <nav aria-label="Nawigacja"><a href="#materialy">O rekonstrukcji</a><a href="#pobierz">Pobierz model <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section class="workspace" aria-labelledby="page-title">
+      <aside class="sidebar">
+        <p class="eyebrow">KRAKÓW · DAWNY KAMIENIOŁOM</p>
+        <h1 id="page-title">Pod<br> <em>powierzchnią.</em></h1>
+        <p class="intro">Droga, która schodzi pod wodę.<br> Odkryj skalne półki i ukryty kształt Zakrzówka.</p>
+
+        <div class="control-section">
+          <div class="section-label"><span>01</span> PUNKT WIDZENIA</div>
+          <div class="view-buttons" role="group" aria-label="Punkt widzenia">
+            <button type="button" data-view="perspective" aria-pressed="true">Perspektywa</button>
+            <button type="button" data-view="top" aria-pressed="false">Z góry</button>
+            <button type="button" data-view="ramp" aria-pressed="false">Droga ↗</button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <div class="section-label"><span>02</span> ODSŁOŃ WYROBISKO</div>
+          <label class="range-label" for="water-level">Poziom wody <output id="water-value" for="water-level">−16 m</output></label>
+          <input id="water-level" type="range" min="-32" max="0" value="-16" step="1" aria-describedby="water-note">
+          <div class="range-ends"><span>Odsłonięte dno</span><span>Pełny zbiornik</span></div>
+          <p class="control-note" id="water-note">Obniż wodę, aby zobaczyć przebieg drogi. Poziom jest ilustracyjny, bez przypisanej daty.</p>
+          <label class="check"><input type="checkbox" id="water-visible" checked><span>Pokaż taflę wody</span></label>
+        </div>
+
+        <div class="control-section display-options">
+          <div class="section-label"><span>03</span> CZYTELNOŚĆ MODELU</div>
+          <label class="check"><input type="checkbox" id="road-visible" checked><span>Wyróżnij drogę zjazdową</span><i class="road-key" aria-hidden="true"></i></label>
+          <label class="check"><input type="checkbox" id="depth-colors"><span>Kolory głębokości</span></label>
+          <label class="check"><input type="checkbox" id="labels-visible" checked><span>Oznaczenia miejsc</span></label>
+          <label class="range-label relief-label" for="relief">Wyrazistość reliefu <output id="relief-value" for="relief">1,4×</output></label>
+          <input id="relief" type="range" min="0.7" max="2.5" step="0.1" value="1.4">
+        </div>
+        <p class="approximation"><span aria-hidden="true">≈</span> Rekonstrukcja poglądowa<br><small>Mapa + fotografie archiwalne</small></p>
+      </aside>
+
+      <div class="stage" id="stage">
+        <img class="fallback" id="fallback" src="assets/preview.png" alt="Przestrzenny podgląd dna Zakrzówka z wyróżnioną drogą zjazdową">
+        <div id="viewport" role="img" aria-label="Obracany model 3D dna Zakrzówka. Widok można zmienić przyciskami obok."></div>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="stage-top"><span class="live-badge"><i></i> MODEL INTERAKTYWNY</span><button type="button" id="reset" title="Przywróć ustawienia początkowe">↺ <span>Reset</span></button></div>
+        <div class="loading" id="status" role="status">Przygotowywanie modelu…</div>
+        <div class="stage-caption"><p id="view-caption">Dwie niecki. Jeden dawny kamieniołom.</p><span id="scene-note">Poziom wody obniżony o 16 m</span></div>
+        <div class="legend" id="legend" hidden><span>Głębokość przy pełnym zbiorniku · orientacyjna</span><div class="legend-bar"></div><div class="legend-values"><span>0 m</span><span>16 m</span><span>~32 m</span></div></div>
+        <div class="stage-bottom"><span>Przeciągnij, aby obracać · przewiń, aby zbliżyć</span><span class="axis-note">N ↑ · W WIDOKU Z GÓRY</span></div>
+      </div>
+    </section>
+
+    <section class="story" id="materialy" aria-labelledby="story-title">
+      <div class="story-intro"><p class="eyebrow">JAK POWSTAŁA WERSJA 02</p><h2 id="story-title">Ślady kamieniołomu<br>pod taflą jeziora.</h2><p>Obrys i główne głębokości pochodzą z dostarczonej mapy Garmin. Zdjęcia sprzed pełnego zalania pomogły zinterpretować ciągłość drogi, jej zakręt oraz charakter skalnych ścian.</p><a class="text-link" href="../">Porównaj z pierwszą wersją <span aria-hidden="true">↗</span></a></div>
+      <div class="story-detail">
+        <article class="feature"><span class="feature-number">01</span><div><h3>Droga ma własny profil</h3><p>Wąska, ciągła półka biegnie od wschodniego wcięcia brzegu, zawraca przy podwodnym cyplu i schodzi ku głębszemu dnu. Dolny odcinek jest mniej pewną interpretacją.</p><svg id="profile" viewBox="0 0 520 126" role="img" aria-label="Orientacyjny profil drogi: stopniowe zejście od brzegu do głębszego dna"><path d="M15 22L500 106" stroke="#b47633" fill="none"/></svg><div class="profile-labels"><span>Brzeg · początek zjazdu</span><span>Połączenie z dnem</span></div></div></article>
+        <article class="feature"><span class="feature-number">02</span><div><h3>Półki i załamania ścian</h3><p>Wyraźniejsze stopnie zastępują część łagodnych stoków. Ich wysokości i szerokości dobrano orientacyjnie; fotografie nie dostarczają pełnego pomiaru.</p></div></article>
+        <article class="feature"><span class="feature-number">03</span><div><h3>Co pozostaje przybliżeniem</h3><p>To ręczna interpretacja, nie model fotogrametryczny. Skala pozioma jest znormalizowana, proporcja pionowa umowna, a suwak reliefu ją dodatkowo zmienia. Model służy do oglądania kształtu, nie do planowania nurkowania.</p></div></article>
+      </div>
+    </section>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <div><p class="eyebrow">MATERIAŁY ODNIESIENIA</p><h2 id="sources-title">Zajrzyj do źródeł.</h2><p>Oryginalne fotografie i opracowania są dostępne u ich autorów i wydawców.</p></div>
+      <ol>
+        <li><a href="https://www.kraken.pl/galeria/ZAKRZWEKprzedzalaniem/photos/photo4.html" target="_blank" rel="noopener">Kraken · droga i zakręt <span>Zdjęcie 4 ↗</span></a></li>
+        <li><a href="https://www.kraken.pl/galeria/ZAKRZWEKprzedzalaniem/photos/photo11.html" target="_blank" rel="noopener">Kraken · profil skalnej półki <span>Zdjęcie 11 ↗</span></a></li>
+        <li><a href="https://fotopolska.eu/2765330,foto.html" target="_blank" rel="noopener">Andrzej Słota · wyrobisko w 1992 r. <span>Fotopolska / źródło: MNK ↗</span></a></li>
+        <li><a href="https://jbc.bj.uj.edu.pl/Content/1024735/NDIGCZAS120367.pdf#page=101" target="_blank" rel="noopener">Zdjęcia lotnicze · 1965–2005 <span>A. Wagner, ryc. 10 ↗</span></a></li>
+        <li><a href="https://www.bestdivers.pl/wp-content/uploads/2016/05/Mapowanie_Mapa_Dna_Zakrzowka-B.Lipa_.pdf" target="_blank" rel="noopener">Szkic rejonu zjazdu po zalaniu <span>Bartłomiej Lipa ↗</span></a></li>
+        <li><a href="https://www.mdpi.com/1996-1073/15/12/4382" target="_blank" rel="noopener">Topografia sprzed zalania <span>Motyka i in., 2022 · ryc. 3 ↗</span></a></li>
+      </ol>
+    </section>
+
+    <section class="download-section" id="pobierz" aria-labelledby="download-title"><div><p class="eyebrow">ZABIERZ MODEL ZE SOBĄ</p><h2 id="download-title">Oglądaj. Edytuj. Drukuj.</h2><p>Pliki wersji 02 · ta sama geometria co w podglądzie</p></div><div class="downloads"><a href="models/zakrzowek-v2.glb" download><b>GLB</b><span>Kolorowy model 3D ↓</span></a><a href="models/zakrzowek-v2.obj" download><b>OBJ</b><span>Powierzchnia dna ↓</span></a><a href="models/zakrzowek-v2-200mm.stl" download><b>STL</b><span>Bryła do druku · 200 mm ↓</span></a></div></section>
+  </main>
+  <footer><span>ZAKRZÓWEK / WERSJA 02 · 2026</span><div><a href="assets/plan.png">Rzut z góry</a><a href="assets/preview.png">Podgląd statyczny</a><a href="https://github.com/deepkuba/zakrzowek-dno/tree/main/v2">Kod i założenia ↗</a></div></footer>
+  <noscript><p class="noscript-note">Podgląd 3D wymaga JavaScript. Możesz obejrzeć podgląd statyczny powyżej i pobrać pliki modelu.</p></noscript>
+</body>
+</html>

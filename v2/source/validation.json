@@ -1,0 +1,30 @@
+{
+  "source_sha256": "1031b8fbe8b90263e0f4781af56a43be907a566674c9625411a22702b656e0ef",
+  "vertices": 39159,
+  "triangles": 77223,
+  "surface_euler_number": 1,
+  "print_watertight": true,
+  "print_components": 1,
+  "print_winding_consistent": true,
+  "print_size_mm": [
+    97.14572240776815,
+    200.00000000000003,
+    27.6
+  ],
+  "road_inside_shoreline": true,
+  "road_start_end_depth": [
+    0.7,
+    28.39344053360048
+  ],
+  "min_road_depth_increment_excluding_merge": 0.0400444771999382,
+  "depth_range": [
+    0.0,
+    31.34789382413451
+  ],
+  "mesh_inputs": [
+    "source PNG",
+    "manual source-contour guides",
+    "photo-guided ramp controls"
+  ],
+  "previous_mesh_inputs": []
+}
