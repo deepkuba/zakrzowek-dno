@@ -138,7 +138,7 @@ def main():
     field,influence=interpret(original,poly,ramp)
     surface,rim,length=base.make_surface(poly,field,step=5)
     solid=base.make_solid(surface)
-    surface.export(out/'zakrzowek-v2.obj')
+    (out/'zakrzowek-v2.obj').write_text(surface.export(file_type='obj').rstrip()+'\n')
     glb=surface.copy()
     glb.vertices=np.c_[surface.vertices[:,0],surface.vertices[:,2],-surface.vertices[:,1]]
     glb.metadata={'version':2,'horizontal_scale':'normalized; no georeferencing',
