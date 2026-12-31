@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktywny model 3D dna Zakrzówka. Obracaj model, obejrzyj go z góry i sprawdź układ podwodnych wzniesień oraz zagłębień.">
+  <meta name="theme-color" content="#181818">
+  <meta property="og:title" content="Zakrzówek — model dna 3D">
+  <meta property="og:description" content="Obrotowy model dna odtworzony z poziomic mapy. Przybliżony kształt zbiornika, przewężenie i główne formy dna.">
+  <meta property="og:image" content="https://deepkuba.github.io/zakrzowek-dno/preview.png">
+  <meta property="og:type" content="website">
+  <title>Zakrzówek — model dna 3D</title>
+  <style>
+    :root { color-scheme:light dark; --bg:light-dark(#fff,#181818); --fg:light-dark(#202c30,#edf2f2); --muted:light-dark(#526166,#aebabb); --line:light-dark(#dde5e4,#384342); --link:light-dark(#08685d,#8cdbca); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,sans-serif; }
+    main { max-width:1100px; margin:auto; padding:32px 24px; }
+    .eyebrow { color:var(--muted); font-size:.8rem; letter-spacing:.14em; margin:0 0 8px; }
+    h1 { font-size:clamp(2rem,4vw,3rem); font-weight:550; letter-spacing:-.04em; line-height:1.15; margin:0 0 14px; }
+    .intro { max-width:700px; margin:0; color:var(--muted); }
+    iframe { display:block; width:100%; height:720px; border:0; margin:18px 0 4px; background:var(--bg); }
+    .downloads { display:flex; flex-wrap:wrap; gap:12px 24px; margin:16px 0; }
+    a { color:var(--link); text-underline-offset:4px; }
+    .note { max-width:850px; color:var(--muted); font-size:.875rem; }
+    footer { border-top:1px solid var(--line); padding-top:16px; margin-top:28px; color:var(--muted); font-size:.875rem; }
+    noscript img { display:block; width:100%; height:auto; }
+    @media(max-width:600px) { main { padding:24px 12px; } iframe { height:740px; } .downloads a { padding:8px 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">INTERAKTYWNY MODEL DNA</p>
+      <h1>Zakrzówek</h1>
+      <p class="intro">Podwodne wzniesienia, niecki i wąskie połączenie obu części zbiornika. Obracaj model myszą lub palcem; przybliżaj kółkiem myszy albo gestem dwóch palców.</p>
+    </header>
+    <iframe src="viewer.html" title="Interaktywny model 3D dna Zakrzówka" allow="fullscreen" loading="eager"></iframe>
+    <noscript><p>Do obracania modelu potrzebny jest JavaScript. Poniżej podgląd statyczny.</p><img src="preview.png" alt="Widok przestrzenny przybliżonego modelu dna Zakrzówka"></noscript>
+    <nav class="downloads" aria-label="Pliki modelu">
+      <a href="models/zakrzowek-dno.glb" download>Pobierz model GLB</a>
+      <a href="models/zakrzowek-dno.obj" download>Pobierz OBJ</a>
+      <a href="models/zakrzowek-dno-druk-200mm.stl" download>STL do druku · 200 mm</a>
+      <a href="preview.png">Podgląd statyczny</a>
+    </nav>
+    <p class="note">Model powstał wyłącznie na podstawie poziomic jednego obrazu mapy Garmin. Odtwarza przybliżony kształt dna. Skala pozioma jest znormalizowana, a wysokość reliefu jest umowna. Model służy do wizualizacji.</p>
+    <footer><a href="https://github.com/deepkuba/zakrzowek-dno">Repozytorium projektu</a> · Publikacja w GitHub Pages</footer>
+  </main>
+</body>
+</html>
